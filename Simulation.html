@@ -1,9 +1,9 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChessArm · SCARA 380</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChessArm · SCARA 380 · 17HS4401S</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f2;color:#1a3040;font:15px system-ui}header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{height:64px;background:white;padding:0 4%;border-bottom:1px solid #dce3e6}header b{font-size:21px;letter-spacing:-1px}small{font:600 12px system-ui;letter-spacing:1px;color:#58717c}header small{margin-left:auto}main{display:grid;grid-template-columns:1fr 310px;height:calc(100dvh - 64px)}article{position:relative;min-width:0;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}aside{background:#fff;padding:24px;overflow:auto}h2{font-size:22px;margin:6px 0 18px}button,select{font:600 14px system-ui;background:white;border:1px solid #d5dfe3;border-radius:9px;padding:10px;color:inherit;cursor:pointer}button:hover{background:#d6eeea}select{width:100%}#play{background:#006f65;color:white;flex:1}#views{position:absolute;left:15px;top:16px}#views button{font-size:12px;padding:8px}footer{position:absolute;bottom:14px;left:18px;font-size:12px;color:#506779}input{width:100%;accent-color:#007e70}hr{border:0;border-top:1px solid #dee6ea;margin:20px 0}p{font-size:13px;line-height:1.6;color:#526973}#phase{font-size:18px;font-weight:650;margin:17px 0 7px;color:#006f65}.metrics{display:flex;justify-content:space-between;margin-top:14px}.metrics b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.row select{flex:1}#custom{margin-top:10px}.legend{margin-top:14px;font-size:13px}#clock{font:12px monospace;display:block;text-align:right;margin:4px 0 12px}
 @media(max-width:760px){main{display:block;height:auto}article{height:54dvh}aside{padding:15px}header{height:50px}header small{font-size:10px}h2{margin:3px 0 8px}#phase{margin-top:9px}footer{bottom:4px}#views{top:5px;left:5px}}
 </style>
-<header><b>Chess<span style="color:#008477">Arm</span></b><small>SCARA 380 &nbsp; / &nbsp; MÔ PHỎNG 3D</small></header>
+<header><b>Chess<span style="color:#008477">Arm</span></b><small>SCARA 380 · 17HS4401S &nbsp; / &nbsp; MÔ PHỎNG 3D</small></header>
 <main><article id="stage"><div id="views" class="row"><button id="iso">Phối cảnh</button><button id="topview">Nhìn từ trên</button><button id="side">Nhìn ngang</button><button id="zoom">＋</button><button id="out">−</button></div><footer>Kéo để xoay · Cuộn để phóng to</footer></article>
 <aside><small>01 &nbsp; / &nbsp; CHUYỂN ĐỘNG</small><h2>Gắp và đặt quân</h2>
 <select id="mode"><option>Ăn quân · E4 × D5</option><option>Đi tốt · E2 → E4</option><option>Thử hai ô bất kỳ</option></select>
@@ -77499,7 +77499,7 @@ for(let x of [-50,50])for(let z of [-320,-188])cyl(root,steel,x,-9,z,5,5)
 box(root,ink,0,133,-304,60,286,37)
 for(let x of [-21,21])cyl(root,steel,x,131,-270,6,280)
 cyl(root,0xbaa070,0,131,-270,5,280);box(root,cream,0,274,-283,69,13,80)
-box(root,ink,0,302,-270,42,42,42);box(root,orange,0,320,-270,43,5,43)
+box(root,ink,0,300.5,-270,42,40,42);box(root,orange,0,318,-270,42,5,42)
 const car=group(root,'Slide'),arm1=group(root,'Shoulder'),arm2=group(root,'Elbow'),head=group(root,'Tool')
 box(car,steel,0,0,-29,78,42,90)
 function arm(g,w){
