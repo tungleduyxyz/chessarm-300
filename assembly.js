@@ -18,11 +18,40 @@ let board=group('Board'),tower=group('Z'),carrier=group('C'),j1=group('J1'),l1=g
 box(board,'300 mm',dark,0,-16,210,300,28,300)
 box(board,'rim',brass,0,-3,210,300,2,300)
 for(let i=0;i<8;i++)for(let k=0;k<8;k++)box(board,'square',(i+k)%2?0x53716f:0xe3d5b6,(i-3.5)*35,-1,210+(k-3.5)*35,35,2,35)
-function motor(g,n,x,y,z,dir=1){
- box(g,n,dark,x,y,z,42.3,31,42.3)
- for(let s of [-1,1]){box(g,n+' cap',metal,x,y+s*17.5,z,42.3,4,42.3)
- for(let a of [-15.5,15.5])for(let b of [-15.5,15.5])cyl(g,'M3',dark,x+a,y+19.6*s,z+b,1.6,.5)}
- cyl(g,'pilot',metal,x,y+20.5*dir,z,11,2);cyl(g,'shaft',metal,x,y+31.5*dir,z,2.5,24)}
+// Rev B. Motor positions use the mounting face as datum, not the midpoint.
+const spec={name:'17HS4401S',width:42,length:40,pitch:31,pilot:22,shaft:5,reach:23}
+function motor(g,n,x,face,z,dir=1){
+ const {width:w,length:L,pitch,pilot,shaft,reach}=spec
+ const body=box(g,n+' '+spec.name,dark,x,face-dir*L/2,z,w,L-8,w)
+ body.userData={...spec,face,dir}
+ for(let t of [2,L-2])box(g,n+' cap',metal,x,face-dir*t,z,w,4,w)
+ for(let a of [-pitch/2,pitch/2])for(let b of [-pitch/2,pitch/2])
+   cyl(g,n+' M3',dark,x+a,face-.05*dir,z+b,1.5,.12)
+ cyl(g,n+' pilot',metal,x,face+dir,z,pilot/2,2)
+ // D shaft, 4.5 mm across flat. The actual ground length must be measured.
+ const r=shaft/2,theta=Math.acos((4.5-r)/r),shape=new T.Shape()
+ shape.absarc(0,0,r,theta,2*Math.PI-theta,false);shape.closePath()
+ const ax=part(g,n+' shaft',new T.ExtrudeGeometry(shape,{depth:reach,bevelEnabled:false,curveSegments:32}),metal,x,face,z)
+ ax.rotation.x=-dir*Math.PI/2
+}
+function mount(g,n,x,y,z,w,h,d,angle=null){
+ const plate=new T.Shape()
+ plate.moveTo(-w/2,-d/2);plate.lineTo(w/2,-d/2);plate.lineTo(w/2,d/2);plate.lineTo(-w/2,d/2);plate.closePath()
+ function cut(u,v,r){
+   let hole=new T.Path()
+   if(angle===null)hole.absarc(u,v,r,0,Math.PI*2,true)
+   else{
+     const a=-angle,dx=3*Math.cos(a),dy=3*Math.sin(a)
+     hole.absarc(u+dx,v+dy,r,a+Math.PI/2,a-Math.PI/2,true)
+     hole.absarc(u-dx,v-dy,r,a-Math.PI/2,a-3*Math.PI/2,true)
+   }
+   hole.closePath();plate.holes.push(hole)
+ }
+ cut(0,0,11.3)
+ for(let a of [-15.5,15.5])for(let b of [-15.5,15.5])cut(a,b,1.75)
+ let o=part(g,n,new T.ExtrudeGeometry(plate,{depth:h,bevelEnabled:false,curveSegments:24}),PET,x,y-h/2,z)
+ o.rotation.x=-Math.PI/2
+}
 box(tower,'P01',PET,0,-20,-56,190,20,190)
 for(let x of [-82,82])for(let z of [-138,26])cyl(tower,'M6',metal,x,-8,z,6,5)
 for(let x of [-46,46]){
@@ -31,11 +60,11 @@ for(let x of [-46,46]){
  box(tower,'MGN12',metal,x,215,-97,12,350,8)
  for(let h of [240,295])box(carrier,'MGN12H',dark,x,h,-91,27,45,10)
  box(tower,'P02',PET,x,8,-122,37,36,55)}
-box(tower,'P03',PET,0,395,-112,132,10,80)
-motor(tower,'MZ',0,419.5,-105,-1)
-cyl(tower,'5x8',dark,0,372,-105,10,25)
-cyl(tower,'T8x2',metal,0,185,-105,4,350)
-for(let i=0;i<175;i++)cyl(tower,'thread',dark,0,11+2*i,-105,4.12,.48)
+mount(tower,'P03',0,395,-105,132,10,80)
+motor(tower,'MZ',0,400,-105,-1)
+cyl(tower,'5x8',dark,0,376,-105,10,25)
+cyl(tower,'T8x2',metal,0,200,-105,4,350)
+for(let i=0;i<175;i++)cyl(tower,'thread',dark,0,26+2*i,-105,4.12,.48)
 sleeve(carrier,'T8 nut',brass,0,266,-105,11,4,28)
 box(carrier,'P04',PET,0,267,-79,150,104,14)
 box(carrier,'nut mount',PET,0,266,-90,23,20,13)
@@ -53,7 +82,7 @@ function drive(g,x,z,angle,h){
  for(let [u,v,b] of [[0,R,6],[C,r,2.5]]){
  sleeve(d,'GT2',brass,u,0,0,v,b,8)
  for(let s of [-1,1])sleeve(d,'flange',metal,u,4.5*s,0,v+1.6,b,1)
- sleeve(d,'hub',brass,u,8,0,b+3,b,6)}
+ sleeve(d,'hub',brass,u,u?6:8,0,b+3,b,u?2:6)}
  let curve=[]
  for(let i=0;i<=80;i++){let a=t+(2*Math.PI-2*t)*i/80;curve.push([R*Math.cos(a),R*Math.sin(a)])}
  for(let i=0;i<=32;i++){let a=-t+2*t*i/32;curve.push([C+r*Math.cos(a),r*Math.sin(a)])}
@@ -63,15 +92,15 @@ let mx=-Math.sqrt(C*C-44*44)
 bearings(carrier,0,267)
 cyl(j1,'J1 shaft',metal,0,254,0,6,120)
 sleeve(j1,'clamp',brass,0,234,0,16,6,24)
-motor(j1,'M1',mx,266.5,-44)
-box(carrier,'P06',PET,mx,289,-44,60,6,60)
+motor(j1,'M1',mx,286,-44)
+mount(carrier,'P06',mx,289,-44,60,6,60,Math.atan2(-44,mx))
 drive(j1,0,0,Math.atan2(-44,mx),300)
 for(let x of [0,190])sleeve(l1,'P07',PLA,x,203,0,31,x?21:6,38)
-for(let s of [-1,1])box(l1,'P07 rib',PLA,95,203,s*26,190,38,8)
+for(let s of [-1,1])for(let [x,w,h] of [[37,74,38],[103.8,59.6,32],[161.8,56.4,38]])box(l1,'P07 rib',PLA,x,184+h/2,s*26,w,h,8)
 for(let x of [43,151])box(l1,'P07 web',PLA,x,203,0,8,38,46)
 bearings(l1,190,203)
-motor(j2,'M2',190-C,196.5,0)
-box(l1,'P08',PET,190-C,219,0,58,6,60)
+motor(j2,'M2',190-C,216,0)
+mount(l1,'P08',190-C,219,0,58,6,60,0)
 drive(j2,190,0,Math.PI,231)
 cyl(j2,'J2 shaft',metal,190,187,0,6,116)
 sleeve(j2,'clamp',brass,190,170,0,16,6,28)

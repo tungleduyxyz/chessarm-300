@@ -1,12 +1,26 @@
 # ChessArm 300
 
-Robot SCARA gắp quân trên bàn 300 × 300 × 30 mm. Bản A là mô hình duyệt cơ khí. **Chưa dùng để in hoặc đặt gia công.**
+Robot SCARA gắp quân trên bàn 300 × 300 × 30 mm. Bản B là mô hình duyệt cơ khí. **Chưa dùng để in hoặc đặt gia công.**
 
 [Checklist](PLAN.md) · [Mô hình GLB](Mechanics.glb) · [Tải trình xem và checklist](Review.html) · [Danh mục linh kiện](BOM.csv)
 
 ![Bố trí cơ khí](Review.png)
 
 Mở Review.html trong Chrome sau khi tải xuống. Chọn cụm, kéo để xoay, dùng con lăn để phóng to. Checklist lưu cục bộ theo trình duyệt. Xuất PLAN.md rồi commit để đồng bộ với repo. Bản [mô phỏng nước đi](Simulation.html) dùng cơ cấu giản lược trước đây, chỉ để xem đường đi.
+
+## Rev B · 17HS4401S 40 mm
+
+M1, M2 và MZ cùng dùng động cơ 4 dây, bước 1,8°. Dòng 1,68 A/pha theo tin bán hàng. Tài liệu tham chiếu ghi 1,7 A. Đo lại động cơ thực tế trước khi in gá. Mặt 42 × 42, thân dài 40, gờ Ø22 cao 2, trục D Ø5 dài 23 ±0,5, mặt vát 4,5, bốn ren M3 cách tâm 31. Mô hình giản lược chiều dài vát, chưa gồm jack và dây.
+
+| Vị trí | Cao độ mặt gá | Thân | Đầu trục | Kiểm tra danh định |
+|---|---:|---:|---:|---|
+| M1 | 286 | 246–286 | 309 | Đai cao 300, dư 9 từ tâm đai |
+| M2 | 216 | 176–216 | 239 | Đai cao 231, dư 8 từ tâm đai. Khe P07 rộng 44, hở 1 mỗi bên |
+| MZ | 400 | 400–440 | 377 | Khớp nối 5×8 dài 25, dải 363,5–388,5. Trục motor và vít T8 ngậm 11,5 mỗi phía, cách đầu 2 |
+
+P06 và P08 có rãnh chỉnh, P03 có lỗ tròn. Cửa sườn P07 hạ 6 để đỡ P08. Hub puly nhỏ minh họa dạng thấp. Kiểm tra vị trí vít siết thực tế, nhất là ở M2, và hành trình của jack khi tăng đai. Chưa duyệt va chạm toàn bộ robot.
+
+UNO điều khiển ba module TMC2209 độc lập bằng STEP/DIR. Dùng module có VIO 5 V, cấu hình standalone, kiểm tra giới hạn dòng liên tục và tản nhiệt theo bo thực. Không lấy dòng ghi trên motor đặt thẳng thành dòng RMS. PCA9685 chỉ phát tín hiệu cho servo kẹp. Nguồn 24 V dự kiến cấp các driver sau khi xác nhận định mức và bảo vệ. Nguồn 5 V riêng cho servo. Không cần mua thêm vi điều khiển.
 
 ## Mốc lắp và truyền động
 
@@ -19,7 +33,7 @@ Mở Review.html trong Chrome sau khi tải xuống. Chọn cụm, kéo để xo
 | Z | MZ trên P03, trục hướng xuống tại (0,−105), khớp nối 5×8 và vít T8 bước tiến 2 mm/vòng. Hai ray cách nhau 92, mỗi ray hai con trượt cách tâm 55. Khi nâng 70, cụm hai tay, M1 và M2 cùng đi lên. MZ đứng yên. |
 | Kẹp | P10 dưới đầu P09. MG996R quay bánh răng giữa hai thanh răng ngược chiều. P11 mở danh định 19 giữa đệm, thay đổi theo cổ quân. Hướng kẹp quay theo tay hai. Phải đo quân thật, thêm dẫn hướng và kiểm tra lực kẹp. |
 
-Chiều cao từ mặt kê đến đỉnh MZ khoảng 469. Cụm ray và động cơ chiếm nhiều chỗ hơn mô hình chuyển động. Thanh 2040 là nhôm mua sẵn. Đế P01 phải bắt cứng với mặt kê. Hai tay đặt lệch tầng, tâm cao 203 và 141 khi hạ.
+Chiều cao từ mặt kê đến đỉnh MZ khoảng 470. Cụm ray và động cơ chiếm nhiều chỗ hơn mô hình chuyển động. Thanh 2040 là nhôm mua sẵn. Đế P01 phải bắt cứng với mặt kê. Hai tay đặt lệch tầng, tâm cao 203 và 141 khi hạ.
 
 ### Hai bộ đai giống nhau
 
@@ -48,9 +62,9 @@ Từ trên xuống gồm puly với moay-ơ kẹp, vòng chặn, 6001 trên, ố
 
 PLA đề xuất cho mẫu là Creality Hyper PLA trắng. Đây là PLA, không mặc định tương đương PLA+. PETG Basic cho phần xanh. In thử với nozzle 0,4, lớp 0,2, 5–6 đường thành, 6 lớp mặt, gyroid 30–40%, tăng độ đặc quanh ổ và vít. In tay nằm ngang, trục lỗ đứng. Chọn nhiệt theo cuộn thực. Thử mẫu trước khi chốt vật liệu chịu tải.
 
-## Phạm vi của bản A
+## Phạm vi của bản B
 
-Mô hình minh họa bao lắp. Các giao diện ghép còn chồng khối, chưa trừ lỗ vít, rãnh tăng đai, ổ lắp, chưa tạo răng thật, ổ chặn vít me và nắp che. Cần kiểm tra riêng liên kết giữa motor và gá, căn puly, bề rộng cửa M2, lực xoắn P04, chặn chống rơi Z và đường dây. Không suy ra khả năng chịu lực từ ảnh.
+Mô hình minh họa bao lắp. Các giao diện ghép còn chồng khối, đã trừ lỗ motor và rãnh chỉnh nhưng chưa làm đủ lỗ liên kết và ổ lắp, chưa tạo răng thật, ổ chặn vít me và nắp che. Cần kiểm tra riêng liên kết giữa motor và gá, căn puly, bề rộng cửa M2, lực xoắn P04, chặn chống rơi Z và đường dây. Không suy ra khả năng chịu lực từ ảnh.
 
 ## Dựng lại
 
@@ -58,6 +72,7 @@ Node 22 và three 0.180.0. Chạy npm install rồi npm run build. Chạy python
 
 ### Bản vẽ tham chiếu
 
-- [Kích thước motor StepperOnline](https://omc-stepperonline.com/download/17HS15-1504S-X1.pdf)
+- [17HS4401S · kích thước trang 2](https://handsontec.com/dataspecs/17HS4401S.pdf)
+- [TMC2209 · Analog Devices](https://www.analog.com/en/products/tmc2209.html)
 - [Vòng bi SKF 6001](https://www.skf.com/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6001)
 - [Kobra 2 Plus](https://store.anycubic.com/products/kobra-2-plus)

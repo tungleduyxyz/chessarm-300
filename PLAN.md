@@ -1,11 +1,13 @@
 # ChessArm 300 · Kế hoạch cơ khí
 
-Bản A dùng để duyệt bố trí. Chiều dài tính bằng mm. Xem [bản vẽ và danh mục](README.md) trước khi mua. Mở Review.html ngoài trình duyệt GitHub để đánh dấu và xuất lại PLAN.md.
+Bản B dùng để duyệt bố trí. Chiều dài tính bằng mm. Xem [bản vẽ và danh mục](README.md) trước khi mua. Mở Review.html ngoài trình duyệt GitHub để đánh dấu và xuất lại PLAN.md.
 
 ## 01 · Mua sắm và kiểm kê
 
 - [x] Chốt bàn 300 × 300 × 30, đường kính quân 17, cao 26–55.
 - [x] Đã có UNO, PCA9685, MG996R và nguồn servo 5 V 10 A. Chỉ dùng một servo cho kẹp.
+- [x] Chọn 3 × 17HS4401S 40 mm cho M1/M2/MZ và 3 × TMC2209 STEP/DIR với UNO.
+- [ ] Đo thân, trục nhô, jack và puly thật. Kiểm tra khe M2 và chiều sâu kẹp trục MZ.
 - [ ] Đo viền, mặt bàn khi mở, cổ quân nhỏ nhất, đầu quân lớn nhất, cân quân và đo lực nhấc nếu có nam châm.
 - [ ] Đối chiếu bản vẽ puly, moay-ơ Ø12, đai và trục với BOM trước khi đặt.
 - [ ] Mua trước một bộ thử J1 gồm motor, driver, puly, đai, trục, hai vòng bi và phụ kiện khóa.

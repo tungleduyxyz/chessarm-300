@@ -1,8 +1,8 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChessArm 300 · Review A</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChessArm 300 · Review B</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.48 system-ui;color:#193242;background:#edf2f4}header{background:#152d3c;color:white;padding:14px 22px;display:flex;gap:20px;align-items:center;height:62px}header b{font-size:21px}header span{color:#83ddd1}main{display:grid;grid-template-columns:1fr min(390px,36vw);height:calc(100dvh - 62px)}article{min-width:0;position:relative;overflow:hidden}aside{background:white;overflow:auto;padding:0 20px 20px}nav{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:5px}button{background:white;border:1px solid #d4e0e6;border-radius:7px;padding:8px 10px;font:600 13px system-ui;cursor:pointer;color:inherit}button.on,button:hover{background:#006f65;color:white}canvas{touch-action:none;cursor:grab;display:block}footer{position:absolute;bottom:10px;left:12px;right:12px;padding:10px;background:#ffffffed;border-radius:9px}#info{margin:4px 0}.bar{position:sticky;top:0;background:white;padding:14px 0;border-bottom:1px solid #dde7ed}progress{width:100%;accent-color:#007970}label{display:flex;align-items:start;gap:8px;padding:8px 0;cursor:pointer;border-bottom:1px solid #edf2f4}input{accent-color:#007971;flex-shrink:0;width:16px;height:16px}input:checked+span{color:#62837e;text-decoration:line-through}h3{color:#06796e;margin-bottom:5px}small{color:#546675}#save{float:right} @media(max-width:750px){main{display:block}article{height:70dvh}aside{overflow:visible}header{height:55px}footer{font-size:12px}}
 </style>
-<header><b>ChessArm 300</b><span>SCARA &nbsp; / &nbsp; REV A</span></header>
+<header><b>ChessArm 300</b><span>SCARA &nbsp; / &nbsp; REV B</span></header>
 <main><article id="stage"><nav id="modes"></nav><footer><b id="info"></b><br><small>Trắng · PLA &nbsp; / &nbsp; Xanh ngọc · PETG &nbsp; / &nbsp; Vàng · Puly &nbsp; / &nbsp; Xanh lam · 6001</small><br><small>Kéo để xoay · Cuộn để thu phóng · Mô hình bố trí, chưa dùng để in.</small></footer></article>
 <aside><div class="bar"><button id="save">Xuất PLAN.md</button><b id="count"></b><progress></progress><small id="note">Lưu tại trình duyệt này. Xuất tệp để cập nhật GitHub.</small></div><div id="list"></div></aside></main>
 <script>
@@ -28,10 +28,10 @@ function draw(){let w=stage.clientWidth,h=stage.clientHeight,r=w/h
 renderer.setSize(w,h);let b=zoom*Math.max(1,1/r)
 Object.assign(camera,{left:-b*r,right:b*r,bottom:-b,top:b});camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).add(target);camera.lookAt(target);camera.updateProjectionMatrix();renderer.render(scene,camera)}
 let views=[
-['Toàn bộ','',.55,'Hai tay 190 + 190 mm · Z nâng 70 mm · Bàn 300 mm'],
+['Toàn bộ','',.55,'3 × 17HS4401S · 42 × 42 × 40 mm · Hai tay 190 + 190 mm'],
 ['M1 · Đế','C J1',.84,'M1 trên bàn trượt · 20T → 100T · Đai trên cùng'],
-['M2 · Khuỷu','L1 J2',1.07,'M2 trong tay trên · Tâm M2 cách trục khuỷu 86,21 mm'],
-['Z · Nâng','Z C',.36,'MZ trên đỉnh · Vít T8×2 · Hai ray MGN12, bốn con trượt'],
+['M2 · Khuỷu','L1 J2',1.07,'M2 · Khe bên 1 mm · Tâm M2 cách trục khuỷu 86,21 mm'],
+['Z · Nâng','Z C',.36,'MZ · Trục Ø5 × 23 · Vít T8×2 · Hai ray MGN12, bốn con trượt'],
 ['Ổ J1','C J1',.22,'Đã ẩn gá · Hai vòng bi 6001 cách tâm 30 mm, trục Ø12'],
 ['Ổ J2','L1 J2',.22,'Đã ẩn gá · Vòng cách 22 mm nằm giữa hai vòng trong'],
 ['Đầu kẹp','Grip',.4,'MG996R · Hai thanh răng đối hướng · Đệm thay được'],

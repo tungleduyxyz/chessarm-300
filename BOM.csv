@@ -1,6 +1,6 @@
 ID,Nhóm,Số lượng,Thông số,Trạng thái
-M1/M2/MZ,Stepper,3,NEMA17 17HS15-1504S-X1 1.5A/pha,Duyệt tải trước khi mua
-D,Driver,3,TMC2209 STEP/DIR và tản nhiệt,Kiểm tra dòng module
+M1/M2/MZ,Stepper,3,NEMA17 17HS4401S 42×42×40 mm 1.68 A/pha 4 dây Ø5×23,Đã chọn mẫu 40 mm · đo lại trục và jack trước khi in
+D,Driver,3,Module TMC2209 STEP/DIR standalone logic 5 V có tản nhiệt,Mỗi trục một module · xác nhận dòng RMS và pinout
 B1,Puly,2,GT2 20T lỗ 5 đai 6,Kiểm tra chiều cao hub
 B2,Puly,2,GT2 100T lỗ 12 đai 6,Kiểm tra hub kẹp
 B3,Đai,2,GT2 300-2GT-6 vòng kín 150T,Kiểm tra trước khi đặt
@@ -16,7 +16,8 @@ G,Kẹp,1,MG996R,Có sẵn
 G,Truyền động,1 bộ,Pinion và 2 thanh răng đồng module + đệm cao su,Đo cổ quân trước
 F,Liên kết,1 bộ,M3 motor 12 chiếc + M3 ray + M4 gá + T nut + 4 neo M6,Chốt chiều dài và số ốc sau CAD
 S,Công tắc,4,J1 J2 Z trên Z dưới,Chờ chọn gá
-E,Điều khiển,1 bộ,UNO + PCA9685 + nguồn servo 5 V 10 A,Có sẵn
+E,Điều khiển,1 bộ,UNO phát STEP/DIR + PCA9685 cho MG996R + nguồn servo 5 V 10 A,Có sẵn
+E,Đế driver,1 bộ,Bo đấu nối 3 kênh STEP/DIR tương thích module TMC2209 hoặc 3 đế rời,Chọn sau khi đối chiếu chân và tụ nguồn
 E,Nguồn stepper,1 bộ,24 V dự kiến + bảo vệ + ngắt khẩn + dây,Chốt công suất sau tính tải
 P,PLA,1 cuộn,Creality Hyper PLA 1.75 mm,Ước lượng mẫu
 P,PETG,1 cuộn,Bambu Lab PETG Basic 1.75 mm,Ước lượng mẫu
