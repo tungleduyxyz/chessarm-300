@@ -1,0 +1,22 @@
+ID,Nhóm,Số lượng,Thông số,Trạng thái
+M1/M2/MZ,Stepper,3,NEMA17 17HS15-1504S-X1 1.5A/pha,Duyệt tải trước khi mua
+D,Driver,3,TMC2209 STEP/DIR và tản nhiệt,Kiểm tra dòng module
+B1,Puly,2,GT2 20T lỗ 5 đai 6,Kiểm tra chiều cao hub
+B2,Puly,2,GT2 100T lỗ 12 đai 6,Kiểm tra hub kẹp
+B3,Đai,2,GT2 300-2GT-6 vòng kín 150T,Kiểm tra trước khi đặt
+J1/J2,Vòng bi,4,6001-2RS 12×28×8,Thử 2 trước
+J1/J2,Trục,2,Thép mài Ø12 dài 120 và 116,Chờ chốt stack
+J1/J2,Hãm trục,2 bộ,Mỗi bộ 1 hub kẹp 12 + 2 vòng chặn + spacer 22 + shim,Chờ chốt
+Z,Nhôm,2,2040 dài 400,Đối chiếu rãnh
+Z,Ray,2,MGN12 dài 350 mỗi ray 2 block H,Đối chiếu kích thước block
+Z,Vít me,1,T8×2 dài 350 và đai ốc đồng,Kiểm tra đầu trục và ổ chặn
+Z,Khớp nối,1,5×8,Kiểm tra trục MZ
+Z,Ổ đỡ và chặn,1 bộ,Ổ chặn tải dọc trục và chống rơi cơ khí,Chờ chọn theo tải
+G,Kẹp,1,MG996R,Có sẵn
+G,Truyền động,1 bộ,Pinion và 2 thanh răng đồng module + đệm cao su,Đo cổ quân trước
+F,Liên kết,1 bộ,M3 motor 12 chiếc + M3 ray + M4 gá + T nut + 4 neo M6,Chốt chiều dài và số ốc sau CAD
+S,Công tắc,4,J1 J2 Z trên Z dưới,Chờ chọn gá
+E,Điều khiển,1 bộ,UNO + PCA9685 + nguồn servo 5 V 10 A,Có sẵn
+E,Nguồn stepper,1 bộ,24 V dự kiến + bảo vệ + ngắt khẩn + dây,Chốt công suất sau tính tải
+P,PLA,1 cuộn,Creality Hyper PLA 1.75 mm,Ước lượng mẫu
+P,PETG,1 cuộn,Bambu Lab PETG Basic 1.75 mm,Ước lượng mẫu

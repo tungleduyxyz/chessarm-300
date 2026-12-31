@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"node export.mjs && node viewer.mjs"},"dependencies":{"three":"0.180.0"}}

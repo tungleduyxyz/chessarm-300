@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChessArm 300 · Review A</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.48 system-ui;color:#193242;background:#edf2f4}header{background:#152d3c;color:white;padding:14px 22px;display:flex;gap:20px;align-items:center;height:62px}header b{font-size:21px}header span{color:#83ddd1}main{display:grid;grid-template-columns:1fr min(390px,36vw);height:calc(100dvh - 62px)}article{min-width:0;position:relative;overflow:hidden}aside{background:white;overflow:auto;padding:0 20px 20px}nav{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:5px}button{background:white;border:1px solid #d4e0e6;border-radius:7px;padding:8px 10px;font:600 13px system-ui;cursor:pointer;color:inherit}button.on,button:hover{background:#006f65;color:white}canvas{touch-action:none;cursor:grab;display:block}footer{position:absolute;bottom:10px;left:12px;right:12px;padding:10px;background:#ffffffed;border-radius:9px}#info{margin:4px 0}.bar{position:sticky;top:0;background:white;padding:14px 0;border-bottom:1px solid #dde7ed}progress{width:100%;accent-color:#007970}label{display:flex;align-items:start;gap:8px;padding:8px 0;cursor:pointer;border-bottom:1px solid #edf2f4}input{accent-color:#007971;flex-shrink:0;width:16px;height:16px}input:checked+span{color:#62837e;text-decoration:line-through}h3{color:#06796e;margin-bottom:5px}small{color:#546675}#save{float:right} @media(max-width:750px){main{display:block}article{height:70dvh}aside{overflow:visible}header{height:55px}footer{font-size:12px}}
+</style>
+<header><b>ChessArm 300</b><span>SCARA &nbsp; / &nbsp; REV A</span></header>
+<main><article id="stage"><nav id="modes"></nav><footer><b id="info"></b><br><small>Trắng · PLA &nbsp; / &nbsp; Xanh ngọc · PETG &nbsp; / &nbsp; Vàng · Puly &nbsp; / &nbsp; Xanh lam · 6001</small><br><small>Kéo để xoay · Cuộn để thu phóng · Mô hình bố trí, chưa dùng để in.</small></footer></article>
+<aside><div class="bar"><button id="save">Xuất PLAN.md</button><b id="count"></b><progress></progress><small id="note">Lưu tại trình duyệt này. Xuất tệp để cập nhật GitHub.</small></div><div id="list"></div></aside></main>
+<script>
+/*SOURCE*/
+const $=id=>document.getElementById(id),rows=plan.split('\n'),checks=[],key='chessarm-300-revA'
+let saved={}
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function update(){let n=checks.filter(o=>o.checked).length;$('count').textContent=n+' / '+checks.length+' hoàn tất';document.querySelector('progress').value=n/checks.length}
+rows.forEach((r,i)=>{
+if(r.startsWith('## ')){let h=document.createElement('h3');h.textContent=r.slice(3);$('list').append(h)}
+if(!r.startsWith('- ['))return
+let el=document.createElement('label'),cb=document.createElement('input'),txt=document.createElement('span')
+txt.textContent=r.slice(6);cb.type='checkbox';cb.checked=saved[txt.textContent]??r[3]==='x';cb.onchange=()=>{saved[txt.textContent]=cb.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('note').textContent='Hãy xuất tệp để lưu tiến độ.'}update()};cb.idx=i;checks.push(cb);el.append(cb,txt);$('list').append(el)})
+update();$('save').onclick=()=>{for(let cb of checks)rows[cb.idx]='- ['+(cb.checked?'x':' ')+'] '+rows[cb.idx].slice(6)
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='PLAN.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+let renderer=new T.WebGLRenderer({antialias:true}),cv=renderer.domElement,stage=$('stage')
+stage.append(cv);renderer.setPixelRatio(Math.min(2,devicePixelRatio));scene.background=new T.Color(0xedf2f4)
+scene.add(new T.HemisphereLight(0xffffff,0xb9c8d8,2))
+let sun=new T.DirectionalLight(0xfff3df,2.25);sun.position.set(.5,1,.4);scene.add(sun)
+const camera=new T.OrthographicCamera(-1,1,1,-1,.01,6),target=new T.Vector3()
+let yaw,pitch,zoom
+function draw(){let w=stage.clientWidth,h=stage.clientHeight,r=w/h
+renderer.setSize(w,h);let b=zoom*Math.max(1,1/r)
+Object.assign(camera,{left:-b*r,right:b*r,bottom:-b,top:b});camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).add(target);camera.lookAt(target);camera.updateProjectionMatrix();renderer.render(scene,camera)}
+let views=[
+['Toàn bộ','',.55,'Hai tay 190 + 190 mm · Z nâng 70 mm · Bàn 300 mm'],
+['M1 · Đế','C J1',.84,'M1 trên bàn trượt · 20T → 100T · Đai trên cùng'],
+['M2 · Khuỷu','L1 J2',1.07,'M2 trong tay trên · Tâm M2 cách trục khuỷu 86,21 mm'],
+['Z · Nâng','Z C',.36,'MZ trên đỉnh · Vít T8×2 · Hai ray MGN12, bốn con trượt'],
+['Ổ J1','C J1',.22,'Đã ẩn gá · Hai vòng bi 6001 cách tâm 30 mm, trục Ø12'],
+['Ổ J2','L1 J2',.22,'Đã ẩn gá · Vòng cách 22 mm nằm giữa hai vòng trong'],
+['Đầu kẹp','Grip',.4,'MG996R · Hai thanh răng đối hướng · Đệm thay được'],
+['Tay in','L1 L2',.82,'P07 trên 252 mm · P09 dưới 239 mm · PLA']]
+for(let [title,names,angle,msg] of views){
+let b=document.createElement('button');b.textContent=title;$('modes').append(b)
+b.onclick=()=>{for(let btn of $('modes').children)btn.classList.toggle('on',b===btn)
+let bearing=title.startsWith('Ổ')
+for(let [name,g] of Object.entries(layers)){g.visible=!names||names.split(' ').includes(name)
+for(let o of g.children)o.visible=!bearing||/6001|spacer|shaft|clamp/.test(o.name)}
+let bounds=new T.Box3()
+root.updateMatrixWorld(true);root.traverseVisible(o=>{if(o.isMesh){o.geometry.computeBoundingBox();bounds.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}})
+bounds.getCenter(target);zoom=bounds.getSize(new T.Vector3()).length()*.61
+if(bearing){let j=title.endsWith('1');target.set(j?0:ex*.001,j?.266:.2,j?0:ez*.001);zoom=.093}
+pitch=angle;yaw=.55;$('info').textContent=msg;draw()}}
+cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId)
+cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw-=e.movementX*.01;pitch=Math.max(-1.56,Math.min(1.56,pitch+e.movementY*.01));draw()}}
+cv.onwheel=e=>{e.preventDefault();zoom=Math.min(1,Math.max(.03,zoom*Math.exp(e.deltaY*.001)));draw()}
+$('modes').firstChild.click();new ResizeObserver(draw).observe(stage)
+</script></html>
